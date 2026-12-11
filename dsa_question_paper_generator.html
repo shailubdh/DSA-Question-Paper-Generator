@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a35">
+<title>DSA Question Paper & Quiz Generator | 1BCS305</title>
+<style>
+:root{--navy:#101a35;--navy2:#18264a;--blue:#4169e1;--cyan:#32c6d6;--ink:#17213b;--muted:#64708a;--line:#e4e9f2;--bg:#f3f6fb;--white:#fff;--green:#16865b;--shadow:0 18px 50px rgba(22,37,75,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.hero{background:radial-gradient(circle at 85% 15%,rgba(50,198,214,.23),transparent 28%),linear-gradient(125deg,#101a35,#1c3264 72%,#244c79);color:white;padding:34px max(22px,calc((100% - 1180px)/2)) 46px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1180px;margin:auto}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}.brandmark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),#6382ff);display:grid;place-items:center;font-size:20px;box-shadow:0 8px 22px #07142e66}.pill{border:1px solid #ffffff45;border-radius:999px;padding:8px 13px;color:#dce9ff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.hero-content{max-width:1180px;margin:50px auto 0;display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:center}.eyebrow{color:#75e0e8;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.05;letter-spacing:-.04em;margin:13px 0 14px}.hero p{max-width:650px;color:#d3def4;line-height:1.7;margin:0}.hero-card{background:#ffffff12;border:1px solid #ffffff2c;border-radius:22px;padding:22px;backdrop-filter:blur(10px)}.hero-card strong{display:block;font-size:34px}.hero-card span{color:#d3def4;font-size:13px}.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}.hero-stats div{background:#ffffff0c;border-radius:13px;padding:12px}.hero-stats b{display:block;font-size:19px}.hero-stats small{color:#c3d2ef}
+main{max-width:1180px;margin:-18px auto 60px;padding:0 20px;position:relative}.panel{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:24px;margin-bottom:20px}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}.section-head h2{font-size:20px;margin:0 0 5px;letter-spacing:-.02em}.section-head p{margin:0;color:var(--muted);font-size:13px}.tag{background:#edf2ff;color:#3457bd;padding:7px 11px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.wide{grid-column:span 2}.field label{font-size:12px;font-weight:750;color:#47536c}.field input,.field select{width:100%;border:1px solid #dce3ef;background:#fbfcff;border-radius:11px;padding:12px 13px;color:var(--ink);outline:none;transition:.2s}.field input:focus,.field select:focus{border-color:#6683ed;box-shadow:0 0 0 3px #4169e11c}.field input[readonly]{background:#f1f4fa;color:#59657e}
+.field select#difficulty{font-weight:800;border:1.5px solid #b9c8f7;background:linear-gradient(135deg,#f7f9ff,#edf2ff);color:#2949a4}
+.field select#difficulty:focus{border-color:#4169e1;box-shadow:0 0 0 4px #4169e11f}
+.field:has(#marks){padding:11px 12px;border:1px solid #dce5f5;border-radius:13px;background:linear-gradient(135deg,#f8faff,#eef3ff)}
+.field:has(#marks) label{color:#4359a4}.field:has(#marks) input{font-size:19px;font-weight:900;color:#2949a4;border:0;background:transparent;padding:4px 0}
+.controls{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:11px;padding:12px 17px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}.btn:hover{transform:translateY(-1px)}.primary{background:linear-gradient(120deg,#4169e1,#3151b7);color:white;box-shadow:0 7px 16px #4169e133}.secondary{background:#edf2ff;color:#3151b7}.ghost{background:#f2f4f8;color:#47536c}.dark{background:#152344;color:white}.success{background:#e8f7f0;color:#13764e}
+.note{font-size:12px;color:var(--muted);margin:13px 0 0;line-height:1.55}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.toolbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.counter{font-size:13px;color:var(--muted)}.counter b{color:var(--ink)}
+.paper{border:1px solid #dfe5ef;border-radius:15px;overflow:hidden}.paper-head{text-align:center;padding:25px 20px 20px;background:linear-gradient(180deg,#f8faff,#fff);border-bottom:1px solid var(--line)}.paper-head .college{font-size:17px;font-weight:850;text-transform:uppercase;letter-spacing:.035em}.paper-head .place{font-size:12px;color:#58647b;margin-top:4px}.paper-head .university{font-size:13px;font-weight:800;margin-top:8px;color:#344c92}.paper-head h3{font-size:18px;margin:14px 0 4px}.paper-head .sub{font-size:12px;color:var(--muted)}.paper-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 20px;background:#fbfcff;border-bottom:1px solid var(--line);font-size:12px;color:#46516a}.instructions{padding:15px 22px 8px;font-size:12px;color:#4f5c75}.instructions b{color:var(--ink)}.question-list{padding:4px 22px 22px}.question{padding:16px 0;border-bottom:1px dashed #dfe5ef;display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:start}.question:last-child{border-bottom:0}.qnum{width:32px;height:32px;border-radius:10px;background:#edf2ff;color:#3151b7;display:grid;place-items:center;font-size:12px;font-weight:850}.qtext{font-size:14px;line-height:1.65}.qmeta{font-size:11px;color:#6d7890;white-space:nowrap}.qtopic{font-size:10px;font-weight:800;color:#4260bd;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}.answer{margin-top:12px;padding:16px;border-radius:14px;background:linear-gradient(145deg,#f4f8ff,#eef6ff);border:1px solid #d9e5ff;border-left:4px solid #5276e8;font-size:13px;color:#344563;display:none;line-height:1.7;animation:answerIn .25s ease}.answer.show{display:block}@keyframes answerIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.answer h4{margin:0 0 8px;color:#23418f;font-size:14px}.answer pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#172544;color:#eaf0ff;padding:12px;border-radius:10px;font-size:12px;line-height:1.55;margin:9px 0}.answer code{font-family:ui-monospace,monospace}.answer p{margin:7px 0}.answer ol,.answer ul{margin:7px 0 8px;padding-left:20px}.answer li{margin:5px 0}.answer .exam-tip{margin-top:12px;padding:9px 11px;background:#fff;border:1px dashed #b9c9f4;border-radius:9px;color:#40558d}.answer-toggle{margin-top:12px;border:1px solid #cbd8fa;background:#f5f7ff;color:#3151b7;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:850;transition:.2s}.answer-toggle:hover{background:#e9efff;transform:translateY(-1px)}
+.level-chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 10px;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}.level-intermediate{background:#fff4df;color:#96600a;border:1px solid #f3dfb7}.level-easy{background:#e9f8f0;color:#14764c;border:1px solid #c8ebd8}.level-advanced{background:#fcecef;color:#a3334b;border:1px solid #f3cbd4}.marks-chip{display:inline-flex;background:#172b56;color:white;border-radius:9px;padding:7px 10px;font-weight:900;font-size:12px;white-space:nowrap}.question{grid-template-columns:40px 1fr auto}.question-main{min-width:0}.question-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.empty{padding:42px 20px;text-align:center;color:var(--muted)}.empty .icon{font-size:34px;margin-bottom:10px}.empty b{display:block;color:var(--ink);margin-bottom:5px}
+.quiz-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.quiz-card{border:1px solid var(--line);border-radius:15px;padding:18px;background:#fcfdff}.quiz-card h3{font-size:15px;margin:0 0 8px}.quiz-card p{font-size:13px;color:#5c6880;line-height:1.55}.quiz-card select{width:100%;padding:10px;border:1px solid #dce3ef;border-radius:10px;background:white}.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.result{margin-top:15px;padding:14px;border-radius:12px;background:#eef8f3;color:#176c4a;font-weight:750;display:none}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 35px;color:#7b8599;font-size:11px;text-align:center}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#172544;color:white;padding:11px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:10;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.hero-content{grid-template-columns:1fr;margin-top:35px}.hero-card{max-width:440px}.fields{grid-template-columns:repeat(2,1fr)}.quiz-grid{grid-template-columns:1fr}}
+@media(max-width:540px){.hero{padding:24px 18px 40px}.topline{align-items:flex-start}.pill{font-size:9px}.hero h1{font-size:35px}.fields{grid-template-columns:1fr}.field.wide{grid-column:span 1}.panel{padding:17px}.question{grid-template-columns:32px 1fr}.qmeta{grid-column:2}.paper-head .college{font-size:14px}}
+@media print{body{background:white}.hero, #setup, #quizPanel, footer,.toolbar,.no-print{display:none!important}main{margin:0;padding:0;max-width:none}.panel{border:0;box-shadow:none;padding:0}.paper{border:0}.paper-head{padding-top:0}.question{break-inside:avoid}.answer{display:none!important}}
+
+/* Fresh violet + mint theme */
+:root{
+ --navy:#24133f;--navy2:#35205c;--blue:#7654e8;--cyan:#55e0c1;
+ --ink:#211a35;--muted:#756d89;--line:#e9e2f3;--bg:#f7f3fc;
+ --white:#fff;--green:#159b78;--shadow:0 18px 50px rgba(62,35,104,.12)
+}
+body{background:radial-gradient(circle at 8% 8%,#f0e8ff 0,transparent 27%),radial-gradient(circle at 92% 30%,#e6fbf5 0,transparent 24%),#f8f6fc;color:var(--ink)}
+.hero{background:radial-gradient(circle at 86% 14%,rgba(85,224,193,.28),transparent 27%),radial-gradient(circle at 12% 95%,rgba(166,123,255,.23),transparent 32%),linear-gradient(125deg,#211236,#39205f 60%,#51347e)}
+.brandmark{background:linear-gradient(135deg,#55e0c1,#9b7cff);color:#211236;box-shadow:0 8px 22px #160b2d66}
+.eyebrow{color:#7df2d6}
+.hero-card{background:#ffffff14;border-color:#ffffff35}
+.panel{border-color:#e9e2f3;box-shadow:0 18px 50px rgba(62,35,104,.09)}
+.tag{background:#f0eaff;color:#6842c5}
+.field label{color:#55496d}
+.field input:focus,.field select:focus{border-color:#8b69ee;box-shadow:0 0 0 3px #7654e822}
+.field select#difficulty{border-color:#d5c6fb;background:linear-gradient(135deg,#fbf8ff,#f0eaff);color:#6842c5}
+.field select#difficulty:focus{border-color:#7654e8;box-shadow:0 0 0 4px #7654e81f}
+.field:has(#marks){border-color:#ded2fa;background:linear-gradient(135deg,#fcfaff,#f1eaff)}
+.field:has(#marks) label,.field:has(#marks) input{color:#6842c5}
+.btn.primary{background:linear-gradient(120deg,#8b5cf6,#6842c5);box-shadow:0 7px 18px #7654e83d}
+.btn.secondary{background:#f0eaff;color:#6842c5}
+.btn.ghost{background:#f3eff8;color:#5c526f}
+.btn.dark{background:linear-gradient(120deg,#302044,#4b3268);color:#fff}
+.paper-head{background:linear-gradient(180deg,#faf7ff,#fff)}
+.paper-head .university{color:#6842c5}
+.paper-meta{background:#fcfaff}
+.qnum{background:linear-gradient(135deg,#eee7ff,#e2faf3);color:#6842c5}
+.qtopic{color:#7654d9}
+.answer{background:linear-gradient(145deg,#faf7ff,#effbf8);border-color:#e3d9fb;border-left-color:#7654e8;color:#403653}
+.answer h4{color:#6842c5}
+.answer pre{background:#2b1d43}
+.answer .exam-tip{border-color:#c9b8f5;color:#604b8c;background:#fff}
+.answer-toggle{border-color:#d7c9f8;background:#f5f0ff;color:#6842c5}
+.answer-toggle:hover{background:#ebe2ff}
+.level-intermediate{background:#fff5df;color:#94600b;border-color:#f0ddb0}
+.level-easy{background:#e5faf2;color:#117a5d;border-color:#bdebd9}
+.level-advanced{background:#ffedf1;color:#a83b59;border-color:#f2cbd6}
+.marks-chip{background:linear-gradient(120deg,#302044,#6842a8);color:#fff}
+.quiz-card{background:linear-gradient(145deg,#fff,#fcfaff);border-color:#e9e2f3}
+.quiz-card select{border-color:#e2d9ef}
+.result{background:#e7faf3;color:#117a5d}
+.toast{background:#302044}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="topline">
+    <div class="brand"><div class="brandmark">⌘</div><span>ACADEMIC STUDIO</span></div>
+    <div class="pill">AI-inspired learning tool · DSA</div>
+  </div>
+  <div class="hero-content">
+    <div>
+      <div class="eyebrow">Prepare smarter. Practice better.</div>
+      <h1>Question Paper<br> & Quiz Generator</h1>
+      <p>Create structured Data Structures & Algorithms practice papers, explore topic-wise questions, and test your understanding with an interactive quiz. Built for focused exam preparation.</p>
+    </div>
+    <div class="hero-card">
+      <span>YOUR PRACTICE WORKSPACE</span>
+      <strong>1BCS305</strong>
+      <span>Data Structures & Algorithms</span>
+      <div class="hero-stats">
+        <div><b>10–15</b><small>Questions per paper</small></div>
+        <div><b>10 Marks</b><small>Per question</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+<section class="panel" id="setup">
+  <div class="section-head"><div><h2>Configure your question paper</h2><p>Choose the paper settings, then generate a fresh practice set.</p></div><span class="tag">PAPER BUILDER</span></div>
+  <div class="fields">
+    <div class="field wide"><label for="course">Course / Subject</label><input id="course" value="Data Structures and Algorithms"></div>
+    <div class="field"><label for="code">Course code</label><input id="code" value="1BCS305"></div>
+    <div class="field"><label for="count">Number of questions</label><select id="count"><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select></div>
+    <div class="field"><label for="marks">Marks per question (editable)</label><input id="marks" type="number" min="1" max="100" step="1" value="10" inputmode="numeric"><small style="color:#71809b;font-size:11px;margin-top:5px">Change this value before or after generating a paper.</small></div>
+    <div class="field"><label for="difficulty">Difficulty</label><select id="difficulty"><option>Intermediate</option><option>Easy</option><option>Advanced</option></select></div>
+    <div class="field"><label for="format">Question format</label><select id="format"><option value="descriptive">Descriptive / Problem solving</option><option value="mixed">Mixed practice</option><option value="short">Concept-focused</option></select></div>
+    <div class="field"><label for="date">Exam / practice date</label><input id="date" type="date"></div>
+  </div>
+  <div class="controls">
+    <button class="btn primary" id="generate">✦ Generate question paper</button>
+    <button class="btn secondary" id="quizMode">⚡ Build a quick quiz</button>
+    <button class="btn ghost" id="reset">↺ Reset settings</button>
+  </div>
+  <p class="note">Set the marks per question to any whole number from 1 to 100. The total marks and each question label update automatically. Difficulty is shown on every generated question, with a detailed model answer and step-by-step explanation available below it. This is an educational practice generator. Questions are original practice material, not leaked, official, or guaranteed VTU examination questions.</p>
+</section>
+
+<section class="panel" id="paperPanel">
+  <div class="toolbar">
+    <div><div class="section-head" style="margin:0"><div><h2>Generated question paper</h2><p id="paperStatus">Your generated paper will appear here.</p></div></div></div>
+    <div class="toolbar-left no-print">
+      <span class="counter" id="totalInfo">No paper generated</span>
+      <button class="btn secondary" id="answersBtn">Reveal all answers</button>
+      <button class="btn ghost" id="shuffleBtn">Shuffle</button>
+      <button class="btn dark" id="printBtn">⎙ Print / Save PDF</button>
+    </div>
+  </div>
+  <div class="paper" id="paper">
+    <div class="empty"><div class="icon">▤</div><b>Your question paper is ready to be created</b>Choose your settings above and select “Generate question paper”.</div>
+  </div>
+</section>
+
+<section class="panel" id="quizPanel">
+  <div class="section-head"><div><h2>Interactive DSA quiz</h2><p>Attempt a short multiple-choice challenge and get instant feedback.</p></div><span class="tag">KNOWLEDGE CHECK</span></div>
+  <div id="quizContent" class="empty"><div class="icon">◎</div><b>No quiz generated yet</b>Select “Build a quick quiz” to start a 5-question challenge.</div>
+  <div class="result" id="quizResult" aria-live="polite"></div>
+</section>
+</main>
+<footer>Academic Studio · DSA Practice Workspace · 1BCS305<br>For learning and revision purposes only. Verify your syllabus and exam pattern with your institution.</footer>
+<div class="toast" id="toast"></div>
+<script>
+const bank=[
+{t:"Arrays",q:"Explain array representation in memory. Write an algorithm to insert an element at a specified position and analyse its time complexity.",a:"Discuss contiguous memory allocation, index-based access, shifting elements during insertion, boundary checks, and O(n) worst-case time."},
+{t:"Linked Lists",q:"Describe singly linked lists. Write algorithms to insert a node at the beginning and delete a node from the end, including suitable diagrams.",a:"Define node structure and head pointer; show pointer updates, empty-list handling, traversal to the penultimate node, and O(1)/O(n) costs."},
+{t:"Stacks",q:"Define a stack and explain PUSH and POP operations using an array implementation. Demonstrate overflow and underflow conditions.",a:"Use TOP to track the active element; PUSH increments TOP and POP decrements it. Include initial state, capacity checks, and O(1) complexity."},
+{t:"Queues",q:"Explain a circular queue and write algorithms for ENQUEUE and DEQUEUE. How does it overcome the limitation of a linear queue?",a:"Explain front/rear wrap-around using modulo arithmetic, full/empty conditions, and reuse of freed array positions."},
+{t:"Recursion",q:"What is recursion? Develop a recursive algorithm to find the factorial of a positive integer and explain the role of the base case and call stack.",a:"Give n! = n × (n−1)! with 0! = 1; trace calls and returns, and discuss O(n) time and O(n) stack space."},
+{t:"Searching",q:"Explain binary search with an algorithm. Trace the search for key 37 in the sorted array [5, 12, 18, 23, 31, 37, 42, 56] and derive its complexity.",a:"Show low, high and mid updates on a sorted array; binary search takes O(log n) time and requires sorted data."},
+{t:"Sorting",q:"Explain merge sort with a suitable example. Write its divide-and-conquer steps and analyse its time and auxiliary space complexity.",a:"Split the array recursively, merge sorted halves, and discuss O(n log n) time and O(n) auxiliary space for the standard array implementation."},
+{t:"Sorting",q:"Apply quick sort to the array [29, 10, 14, 37, 13]. Explain the partition operation and discuss best, average and worst-case time complexity.",a:"Choose and state a pivot, partition values around it, recursively sort partitions; average O(n log n), worst O(n²)."},
+{t:"Trees",q:"Define a binary search tree. Construct a BST by inserting 45, 25, 65, 15, 35, 55 and 75 in order, then write its inorder traversal.",a:"Place smaller keys left and larger keys right. Inorder traversal visits left, root, right and yields keys in ascending order."},
+{t:"Trees",q:"Explain preorder, inorder and postorder traversals of a binary tree. Illustrate all three traversals using a suitable tree.",a:"Preorder: root-left-right; inorder: left-root-right; postorder: left-right-root. Draw one tree and list each sequence."},
+{t:"Graphs",q:"Explain graph representation using an adjacency matrix and adjacency list. Compare their memory requirements and suitable use cases.",a:"Matrix uses O(V²) space and supports quick edge checks; adjacency lists use O(V+E) space and suit sparse graphs."},
+{t:"Graphs",q:"Describe breadth-first search (BFS). Write its algorithm using a queue and explain how it can find shortest paths in an unweighted graph.",a:"Mark vertices when enqueued, process FIFO, record parent/distance; BFS finds minimum-edge paths in unweighted graphs."},
+{t:"Graphs",q:"Explain depth-first search (DFS) using recursion or an explicit stack. Trace DFS on a small graph and mention two applications.",a:"Visit a vertex, explore an unvisited neighbour deeply, then backtrack. Applications include cycle detection and connected components."},
+{t:"Hashing",q:"What is hashing? Explain collision resolution using separate chaining and linear probing with a suitable example.",a:"Map keys to table indices; chaining stores colliding keys in lists, while linear probing checks subsequent slots. Discuss load factor."},
+{t:"Complexity",q:"Define Big-O notation. Analyse the time complexity of a nested loop where the outer loop runs n times and the inner loop runs n times.",a:"Big-O describes an asymptotic upper bound. The nested loops execute n × n iterations, giving O(n²) time."},
+{t:"Heaps",q:"Explain the properties of a max heap. Demonstrate insertion of a new key into a max heap and describe heapify-up.",a:"A complete binary tree has each parent ≥ its children. Insert at the next leaf, then swap upward while heap order is violated."},
+{t:"Applications",q:"Convert the infix expression (A+B)*C-D into postfix form using a stack. Explain operator precedence and associativity.",a:"Use a stack for operators and output operands directly; parentheses and precedence determine pop order. Result: AB+C*D-."}
+];
+
+const detailedSolutions = [
+`<h4>Model answer and explanation</h4>
+<p><b>1. Memory representation:</b> An array stores elements of the same data type in contiguous memory locations. If the base address is B and each element occupies w bytes, the address of A[i] (0-based indexing) is B + i × w. This is why indexed access takes O(1) time.</p>
+<p><b>2. Insertion algorithm:</b> Validate that the position is legal and that free capacity exists. Starting from the last occupied index, shift each element one position to the right until the insertion position is free. Place the new value there and increase the element count.</p>
+<pre>INSERT(A, n, pos, value)
+  if pos < 0 or pos > n: report invalid position
+  for i = n-1 down to pos:
+      A[i+1] = A[i]
+  A[pos] = value
+  n = n + 1</pre>
+<p><b>3. Complexity:</b> Access by index is O(1). Insertion at the end can be O(1) when capacity is available; insertion near the beginning may shift nearly n elements, so worst-case time is O(n). Extra space is O(1) for an in-place array.</p>
+<div class="exam-tip"><b>10-mark presentation:</b> Draw a before-and-after array, write the algorithm, explain boundary checks, and finish with time and space complexity.</div>`,
+`<h4>Model answer and explanation</h4>
+<p><b>Node structure:</b> A singly linked-list node contains data and a pointer to the next node. The head pointer stores the address of the first node. Nodes need not occupy adjacent memory locations.</p>
+<p><b>Insert at beginning:</b> Create a node, store the value, set its next pointer to the current head, and update head to the new node. This works even when the list is empty.</p>
+<pre>INSERT_FRONT(head, value)
+  new = createNode(value)
+  new.next = head
+  head = new
+  return head</pre>
+<p><b>Delete at end:</b> If head is NULL, the list is empty. If head.next is NULL, free the only node and set head to NULL. Otherwise traverse until the node whose next pointer refers to the last node, free the last node, and set the previous node's next to NULL.</p>
+<p><b>Complexity:</b> Insertion at the beginning is O(1). Deletion at the end in a singly linked list is O(n), because the predecessor of the last node must be found. Both operations use O(1) auxiliary space.</p>
+<div class="exam-tip"><b>10-mark presentation:</b> Draw node boxes with data and next fields, show pointer changes, and cover empty-list and single-node cases.</div>`,
+`<h4>Model answer and explanation</h4>
+<p><b>Definition:</b> A stack is a linear data structure that follows LIFO (Last In, First Out). The most recently inserted element is removed first. An array implementation uses TOP to identify the current top element; initially TOP = -1.</p>
+<p><b>PUSH:</b> Before insertion, check TOP = capacity − 1. If true, the stack is full (overflow). Otherwise increment TOP and store the new item at stack[TOP].</p>
+<pre>PUSH(S, item)
+  if TOP == capacity-1: report OVERFLOW
+  else:
+      TOP = TOP + 1
+      S[TOP] = item</pre>
+<p><b>POP:</b> Check TOP = -1. If true, the stack is empty (underflow). Otherwise read S[TOP], decrement TOP, and return the removed item.</p>
+<pre>POP(S)
+  if TOP == -1: report UNDERFLOW
+  else:
+      item = S[TOP]
+      TOP = TOP - 1
+      return item</pre>
+<p><b>Complexity:</b> Both PUSH and POP take O(1) time and O(1) extra space.</p>
+<div class="exam-tip"><b>10-mark presentation:</b> Include a labelled stack diagram before and after PUSH/POP, define TOP, and distinguish overflow from underflow.</div>`,
+`<h4>Model answer and explanation</h4>
+<p><b>Concept:</b> A circular queue treats the array as a ring. When an index reaches the final position, the next position wraps to index 0 using modulo arithmetic. This allows freed positions at the beginning of the array to be reused.</p>
+<p><b>ENQUEUE:</b> For a common one-empty-slot implementation, the queue is full when (rear + 1) % N == front. If empty, initialise front and rear to 0. Otherwise set rear = (rear + 1) % N, then insert the item.</p>
+<p><b>DEQUEUE:</b> If front == -1, the queue is empty. Read the front item. If front == rear, reset both to -1; otherwise set front = (front + 1) % N.</p>
+<pre>ENQUEUE(Q, x)
+  if (rear+1) % N == front: report FULL
+  else if front == -1: front=rear=0
+  else: rear=(rear+1) % N
+  Q[rear]=x</pre>
+<p><b>Why it is better:</b> A linear queue can leave unused slots at the front after deletions. Circular indexing reuses those slots. Enqueue and dequeue are O(1).</p>
+<div class="exam-tip"><b>10-mark presentation:</b> Draw a circular array, trace front and rear through one wrap-around, and clearly state the full/empty convention used.</div>`,
+`<h4>Model answer and explanation</h4>
+<p><b>Definition:</b> Recursion is a technique in which a function solves a problem by calling itself on a smaller input. Every correct recursive solution needs a base case and a recursive case.</p>
+<p><b>Factorial:</b> n! = n × (n−1)! for n greater than 0, and 0! = 1. The base case returns 1 for n = 0 (or n = 1). The recursive case returns n × factorial(n−1).</p>
+<pre>FACTORIAL(n)
+  if n == 0 or n == 1:
+      return 1
+  return n * FACTORIAL(n-1)</pre>
+<p><b>Trace for 4:</b> factorial(4) calls factorial(3), then factorial(2), then factorial(1). The base case returns 1; the pending calls evaluate as 2×1 = 2, 3×2 = 6, and 4×6 = 24.</p>
+<p><b>Complexity:</b> There are n recursive calls, so time is O(n). The call stack can hold n frames, so auxiliary stack space is O(n). A missing base case can cause unbounded calls and stack overflow.</p>
+<div class="exam-tip"><b>10-mark presentation:</b> State both cases, write the recursive function, show the call/return trace, and analyse stack space.</div>`,
+`<h4>Model answer and step-by-step trace</h4>
+<p><b>Precondition:</b> Binary search works on a sorted array. It maintains a search interval from low to high and checks its middle element.</p>
+<ol><li>Initial array: [5, 12, 18, 23, 31, 37, 42, 56], key = 37, low = 0, high = 7.</li><li>mid = floor((0+7)/2) = 3. A[3] = 23. Since 37 is larger, set low = 4.</li><li>mid = floor((4+7)/2) = 5. A[5] = 37, so the key is found at index 5 (position 6).</li></ol>
+<pre>BINARY_SEARCH(A, n, key)
+  low = 0; high = n-1
+  while low <= high:
+      mid = low + (high-low)/2
+      if A[mid] == key: return mid
+      else if A[mid] < key: low = mid+1
+      else: high = mid-1
+  return NOT_FOUND</pre>
+<p><b>Complexity:</b> Each iteration halves the remaining interval. Best case is O(1); average and worst case are O(log n). Iterative binary search uses O(1) auxiliary space.</p>
+<div class="exam-tip"><b>10-mark presentation:</b> Show the low/high/mid table, mention the sorted-array requirement, and derive the logarithmic complexity.</div>`,
+`<h4>Model answer and explanation</h4>
+<p><b>Idea:</b> Merge sort is a stable divide-and-conquer sorting algorithm. It divides the array into halves until single-element subarrays remain, then merges those subarrays in sorted order.</p>
+<ol><li><b>Divide:</b> Split the input into left and right halves.</li><li><b>Conquer:</b> Recursively sort both halves.</li><li><b>Combine:</b> Compare the first unmerged element of each half, copy the smaller one to the output, and continue until all elements are merged.</li></ol>
+<p><b>Example:</b> [8, 3, 6, 2] becomes [8, 3] and [6, 2], then [8], [3], [6], [2]. Merge to [3, 8] and [2, 6], then merge to [2, 3, 6, 8].</p>
+<p><b>Complexity:</b> There are O(log n) levels of splitting and O(n) work per merge level, giving O(n log n) time in best, average, and worst cases. Standard array merging requires O(n) auxiliary space.</p>
+<div class="exam-tip"><b>10-mark presentation:</b> Draw the split/merge tree, explain the merge procedure, and state stability and complexity.</div>`,
+`<h4>Model answer and worked example</h4>
+<p><b>Quick sort:</b> Quick sort selects a pivot, partitions the array so values smaller than the pivot are placed on one side and larger values on the other, then recursively sorts the two partitions.</p>
+<p><b>One valid trace:</b> Choose 13 as the pivot for [29, 10, 14, 37, 13]. After partitioning, one possible arrangement is [10, 13, 14, 37, 29], with 13 in its final sorted position. Recursively sort the left and right partitions. Exact intermediate arrangement depends on the partition scheme.</p>
+<ol><li>Select a pivot (first, last, middle, or random element).</li><li>Partition the array around the pivot.</li><li>Recursively quick-sort the left and right partitions.</li><li>Stop when a partition has zero or one element.</li></ol>
+<p><b>Complexity:</b> Best and average cases are O(n log n) when partitions are reasonably balanced. Worst case is O(n²) when partitions repeatedly contain n−1 and 0 elements. Recursive stack space is typically O(log n) on balanced partitions and O(n) in the worst case.</p>
+<div class="exam-tip"><b>10-mark presentation:</b> State the pivot and partition convention, show the partition result, and compare best, average, and worst cases.</div>`,
+`<h4>Model answer and construction</h4>
+<p><b>Definition:</b> A binary search tree (BST) is a binary tree where keys in the left subtree are smaller than the node's key and keys in the right subtree are larger (assuming distinct keys).</p>
+<p><b>Insertion sequence:</b> Insert 45 as root. 25 goes left of 45; 65 goes right. 15 goes left of 25; 35 goes right of 25; 55 goes left of 65; 75 goes right of 65.</p>
+<pre>          45
+        /    \\
+      25      65
+     /  \\    /  \\
+   15   35  55   75</pre>
+<p><b>Inorder traversal:</b> Visit left subtree, node, then right subtree. The result is <b>15, 25, 35, 45, 55, 65, 75</b>, which is sorted because of the BST ordering property.</p>
+<p><b>Complexity:</b> Search, insertion, and deletion take O(h), where h is tree height. A balanced BST has O(log n) height; a skewed BST can have O(n) height.</p>
+<div class="exam-tip"><b>10-mark presentation:</b> Show each insertion decision or the final tree, then write the inorder sequence and complexity in terms of height.</div>`,
+`<h4>Model answer and example</h4>
+<p>Tree traversal is the systematic visiting of every node exactly once. The three depth-first traversal orders differ in when the root is visited.</p>
+<ul><li><b>Preorder (Root–Left–Right):</b> Visit root, traverse left subtree, then right subtree.</li><li><b>Inorder (Left–Root–Right):</b> Traverse left subtree, visit root, then right subtree.</li><li><b>Postorder (Left–Right–Root):</b> Traverse left subtree, right subtree, then visit root.</li></ul>
+<p><b>Example tree:</b> Root A, with left child B and right child C; B has children D and E. Preorder: A, B, D, E, C. Inorder: D, B, E, A, C. Postorder: D, E, B, C, A.</p>
+<p><b>Recursive pattern:</b> Each traversal recursively applies the same order to the left and right subtrees. Each visits n nodes, so time is O(n); recursion space is O(h), where h is tree height.</p>
+<div class="exam-tip"><b>10-mark presentation:</b> Draw one labelled tree and write all three traversal sequences beside their visit-order rules.</div>`,
+`<h4>Model answer and comparison</h4>
+<p><b>Adjacency matrix:</b> For V vertices, create a V × V matrix. Entry M[i][j] indicates whether an edge exists (or stores its weight). It uses O(V²) space and checks whether a particular edge exists in O(1) time.</p>
+<p><b>Adjacency list:</b> Store, for each vertex, a list of its neighbours. It uses O(V+E) space for an undirected or directed graph representation up to constant-factor conventions. Iterating over a vertex's neighbours takes time proportional to its degree.</p>
+<p><b>Comparison:</b> Matrices are convenient for dense graphs and frequent edge-existence checks. Lists are usually more memory-efficient for sparse graphs and are convenient for BFS/DFS because they iterate over existing neighbours.</p>
+<p><b>Example:</b> For edges A–B and A–C, A's adjacency list is [B, C]. In a matrix, the A–B and A–C cells are marked 1 (for an unweighted graph).</p>
+<div class="exam-tip"><b>10-mark presentation:</b> Draw both representations for the same small graph and compare space, edge lookup, and suitable use cases.</div>`,
+`<h4>Model answer and algorithm</h4>
+<p><b>Concept:</b> Breadth-first search explores a graph level by level. It uses a FIFO queue so vertices discovered first are processed first.</p>
+<pre>BFS(G, start)
+  mark start visited
+  distance[start] = 0
+  enqueue(start)
+  while queue is not empty:
+      u = dequeue()
+      for each neighbour v of u:
+          if v is unvisited:
+              mark v visited
+              parent[v] = u
+              distance[v] = distance[u] + 1
+              enqueue(v)</pre>
+<p><b>Why it finds shortest paths:</b> In an unweighted graph, BFS discovers all vertices at distance 1 before distance 2, and so on. Therefore, the first discovery of a vertex gives a path with the minimum number of edges. Store parent pointers to reconstruct the path.</p>
+<p><b>Complexity:</b> With adjacency lists, BFS takes O(V+E) time and O(V) extra space for visited, queue, distance, and parent structures.</p>
+<div class="exam-tip"><b>10-mark presentation:</b> Draw a small graph, show queue contents after each step, and explain why level order guarantees shortest paths in unweighted graphs.</div>`,
+`<h4>Model answer and algorithm</h4>
+<p><b>Concept:</b> Depth-first search explores one path as deeply as possible before backtracking. It can be implemented using recursion (the call stack) or an explicit stack.</p>
+<pre>DFS(G, u)
+  mark u visited
+  process(u)
+  for each neighbour v of u:
+      if v is unvisited:
+          DFS(G, v)</pre>
+<p><b>Trace idea:</b> Start at a chosen vertex, mark it visited, select an unvisited adjacent vertex, and continue. When the current vertex has no unvisited neighbours, return to its predecessor and continue with another branch. The exact visit order depends on the neighbour ordering.</p>
+<p><b>Applications:</b> DFS is used for connected-component discovery, cycle detection, topological sorting in directed acyclic graphs, and maze/path exploration.</p>
+<p><b>Complexity:</b> With adjacency lists, DFS takes O(V+E) time and O(V) auxiliary space for visited state and recursion/stack in the worst case.</p>
+<div class="exam-tip"><b>10-mark presentation:</b> Show the graph and visit order, explain backtracking, list two applications, and state complexity.</div>`,
+`<h4>Model answer and worked example</h4>
+<p><b>Hashing:</b> A hash function maps a key to a table index, for example h(k) = k mod m. A collision occurs when different keys map to the same index.</p>
+<p><b>Separate chaining:</b> Each table slot stores a collection (often a linked list) of keys with that hash index. If h(12) = h(22) = 2, both keys are stored in the chain at slot 2.</p>
+<p><b>Linear probing:</b> If the home slot is occupied, inspect the next slot, then the next, wrapping around the table until an empty slot is found. For a table of size m, probe (h(k)+i) mod m for i = 0, 1, 2, ... .</p>
+<p><b>Comparison:</b> Chaining stores collisions outside the table's individual slot; probing stores entries in the table itself and can suffer from primary clustering. Performance depends on the load factor α = number of stored keys / table size.</p>
+<p><b>Complexity:</b> Expected search/insert can be O(1) with a suitable hash function and controlled load factor; worst case is O(n).</p>
+<div class="exam-tip"><b>10-mark presentation:</b> Choose a small table size, calculate hash indices, demonstrate both collision methods, and define load factor.</div>`,
+`<h4>Model answer and complexity analysis</h4>
+<p><b>Big-O notation:</b> Big-O expresses an asymptotic upper bound on how an algorithm's resource use grows with input size n, ignoring constants and lower-order terms.</p>
+<p><b>Nested-loop analysis:</b> The outer loop executes n times. For each outer iteration, the inner loop also executes n times. Therefore, the total number of inner-body executions is n × n = n².</p>
+<pre>for i = 0 to n-1:
+    for j = 0 to n-1:
+        perform constant-time operation</pre>
+<p><b>Conclusion:</b> T(n) = c·n² for some constant c (plus any lower-order work), so the time complexity is O(n²). The two loops do not become O(2n); their iteration counts multiply because the inner loop runs for every outer iteration.</p>
+<p><b>Space:</b> If only a fixed number of variables are used, auxiliary space is O(1).</p>
+<div class="exam-tip"><b>10-mark presentation:</b> Count iterations, form T(n), simplify to Big-O, and distinguish time complexity from space complexity.</div>`,
+`<h4>Model answer and insertion steps</h4>
+<p><b>Max-heap properties:</b> A max heap is a complete binary tree in which every parent key is greater than or equal to its children. The largest element is at the root. Completeness means all levels are full except possibly the last, which is filled left to right.</p>
+<p><b>Insertion:</b> Place the new key in the next available leaf position to preserve completeness. Compare it with its parent. While the new key is larger, swap it with the parent; this is called heapify-up or sift-up.</p>
+<ol><li>Append the key at the end of the heap array.</li><li>Find parent index using floor((i−1)/2) for 0-based indexing.</li><li>If child is larger than parent, swap and continue from the parent index.</li><li>Stop at the root or when parent is already greater/equal.</li></ol>
+<p><b>Complexity:</b> A heap has height O(log n), so insertion and heapify-up take O(log n). Reading the maximum at the root takes O(1).</p>
+<div class="exam-tip"><b>10-mark presentation:</b> Draw the complete tree before and after insertion, show each swap, and mention the array-index relationship.</div>`,
+`<h4>Model answer and conversion</h4>
+<p><b>Infix:</b> Operators appear between operands, such as (A+B)*C-D. <b>Postfix:</b> Operators appear after their operands, so parentheses are not required when precedence is encoded by the order.</p>
+<p><b>Conversion using a stack:</b> Scan left to right. Output operands immediately. Push '(' onto the stack. On ')', pop operators until '(' is removed. For an operator, pop higher-precedence operators (and equal-precedence operators when left-associative), then push the current operator. Finally pop remaining operators.</p>
+<ol><li>Read ( : push it.</li><li>Read A and B: output AB; then read + and push it.</li><li>Read ): pop +, giving AB+; discard the matching parenthesis.</li><li>Read *: push it. Read C: output AB+C.</li><li>Read -: * has higher precedence, so pop it; output AB+C*. Then push -.</li><li>Read D: output AB+C*D. At end, pop -.</li></ol>
+<p><b>Final postfix:</b> <b>AB+C*D-</b>. Multiplication is performed before subtraction, and the parentheses force A+B to be evaluated first.</p>
+<div class="exam-tip"><b>10-mark presentation:</b> Include the operator-stack trace after each token, state precedence/associativity, and box the final postfix expression.</div>`
+];
+
+const quizBank=[
+{q:"Which data structure follows the LIFO principle?",o:["Queue","Stack","Linked list","Graph"],c:1,e:"A stack removes the most recently inserted element first (Last In, First Out)."},
+{q:"What is the worst-case time complexity of binary search on a sorted array?",o:["O(1)","O(n)","O(log n)","O(n log n)"],c:2,e:"Each comparison halves the remaining search interval, giving logarithmic time."},
+{q:"Which traversal of a BST produces keys in sorted order?",o:["Preorder","Inorder","Postorder","Level order"],c:1,e:"Inorder visits left subtree, root, then right subtree, producing ascending order in a BST."},
+{q:"Which data structure is commonly used by BFS?",o:["Stack","Queue","Heap","Hash table"],c:1,e:"BFS explores vertices in layers using a FIFO queue."},
+{q:"What is the worst-case time complexity of quick sort?",o:["O(n)","O(log n)","O(n log n)","O(n²)"],c:3,e:"Highly unbalanced partitions can produce quadratic work."},
+{q:"Which structure stores elements in contiguous memory locations?",o:["Array","Singly linked list","Tree","Graph adjacency list"],c:0,e:"Array elements occupy consecutive memory locations."},
+{q:"What is the time complexity of inserting a node at the head of a singly linked list?",o:["O(1)","O(log n)","O(n)","O(n²)"],c:0,e:"Only the new node's next pointer and the head pointer need updating."},
+{q:"Which collision resolution method stores collided keys in a list at the same table index?",o:["Linear probing","Separate chaining","Binary search","Heapify"],c:1,e:"Separate chaining keeps a collection, commonly a linked list, at each bucket."},
+{q:"Which is the base case's main purpose in recursion?",o:["Increase memory","Stop recursive calls","Sort data","Choose a pivot"],c:1,e:"A base case terminates recursion and prevents calls from continuing indefinitely."},
+{q:"A complete binary tree is the typical shape property of which structure?",o:["Stack","Queue","Heap","Hash table"],c:2,e:"A binary heap is a complete binary tree that also satisfies heap order."}
+];
+let current=[],answersVisible=false,quizQuestions=[];
+const $=id=>document.getElementById(id);
+function toast(s){const t=$("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function makePaper(){
+ const n=+$("count").value,fmt=$("format").value,diff=$("difficulty").value,marks=getMarks();
+ let pool=shuffle(bank);
+ if(fmt==="short") pool=pool.filter(x=>["Arrays","Stacks","Queues","Complexity","Searching","Hashing"].includes(x.t));
+ if(fmt==="mixed") pool=shuffle([...pool.slice(0,12),...bank.filter(x=>["Applications","Complexity","Hashing"].includes(x.t))]);
+ current=pool.slice(0,n);answersVisible=false;renderPaper(diff);
+ $("paperStatus").textContent="Generated practice paper · "+diff+" difficulty";
+ $("totalInfo").innerHTML="<b>"+n+" questions</b> · "+(n*marks)+" total marks";
+ toast("Your DSA practice paper has been generated.");
+}
+function getMarks(){const el=$("marks");let v=parseInt(el.value,10);if(!Number.isFinite(v)||v<1)v=1;if(v>100)v=100;el.value=v;return v;}
+function renderPaper(diff){
+ const marks=getMarks();
+ const course=$("course").value||"Data Structures and Algorithms",code=$("code").value||"1BCS305";
+ const date=$("date").value?new Date($("date").value+"T00:00:00").toLocaleDateString():"________________";
+ const levelClass=diff.toLowerCase()==="easy"?"level-easy":diff.toLowerCase()==="advanced"?"level-advanced":"level-intermediate";
+ $("paper").innerHTML=`<div class="paper-head"><div class="college">Dr. T. Thimmaiah Institute of Technology</div><div class="place">Oorgaum, KGF – 563120</div><div class="university">VISVESVARAYA TECHNOLOGICAL UNIVERSITY · BELAGAVI</div><h3>MODEL QUESTION PAPER</h3><div class="sub">${escapeHtml(course)} · ${escapeHtml(code)}</div></div>
+ <div class="paper-meta"><span><b>Difficulty level:</b> <span class="level-chip ${levelClass}">${escapeHtml(diff)}</span></span><span><b>Date:</b> ${date}</span><span><b>Time:</b> 3 Hours (suggested)</span><span><b>Maximum marks:</b> <span class="marks-chip">${current.length*marks} MARKS</span></span></div>
+ <div class="instructions"><b>Instructions:</b> Answer all questions. Each question carries ${marks} marks. Draw neat diagrams wherever necessary. State assumptions clearly and show algorithmic steps. Use the answer button below each question to reveal a detailed model answer and explanation.</div>
+ <div class="question-list">${current.map((x,i)=>`<div class="question"><div class="qnum">Q${i+1}</div><div class="question-main"><div class="qtopic">${escapeHtml(x.t)}</div><div class="qtext">${escapeHtml(x.q)}</div><div class="question-actions"><span class="level-chip ${levelClass}">${escapeHtml(diff)} level</span><span class="marks-chip">${marks} MARKS</span></div><button class="answer-toggle" type="button" aria-expanded="${answersVisible}" data-answer="${i}">${answersVisible?"− Hide answer & explanation":"＋ View answer & explanation"}</button><div class="answer ${answersVisible?"show":""}" id="answer${i}">${detailedSolutions[bank.indexOf(x)] || `<h4>Answer outline and explanation</h4><p>${escapeHtml(x.a)}</p><p>For a complete 10-mark response, begin with the definition, explain the working principle step by step, include a labelled example or diagram, write the relevant algorithm where applicable, and conclude with time and space complexity.</p><div class="exam-tip"><b>Exam tip:</b> Support each major point with a small example and clearly state assumptions.</div>`}</div></div></div>`).join("")}</div>`;
+ document.querySelectorAll(".answer-toggle").forEach(btn=>btn.addEventListener("click",()=>{
+   const panel=$("answer"+btn.dataset.answer),open=!panel.classList.contains("show");
+   panel.classList.toggle("show",open);btn.setAttribute("aria-expanded",String(open));
+   btn.innerHTML=open?"− Hide answer & explanation":"＋ View answer & explanation";
+ }));
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("generate").onclick=makePaper;
+$("marks").addEventListener("input",()=>{const raw=$("marks").value;if(raw==="")return;const value=Number(raw);if(!Number.isInteger(value)||value<1||value>100)return;if(current.length){renderPaper($("difficulty").value);$("totalInfo").innerHTML="<b>"+current.length+" questions</b> · "+(current.length*value)+" total marks";}});
+$("marks").addEventListener("change",()=>{getMarks();if(current.length){renderPaper($("difficulty").value);$("totalInfo").innerHTML="<b>"+current.length+" questions</b> · "+(current.length*getMarks())+" total marks";}});
+$("answersBtn").onclick=()=>{if(!current.length){toast("Generate a paper first.");return}answersVisible=!answersVisible;document.querySelectorAll(".answer").forEach(x=>x.classList.toggle("show",answersVisible));document.querySelectorAll(".answer-toggle").forEach(x=>{x.setAttribute("aria-expanded",String(answersVisible));x.innerHTML=answersVisible?"− Hide answer & explanation":"＋ View answer & explanation"});$("answersBtn").textContent=answersVisible?"Hide all answers":"Reveal all answers"};
+$("shuffleBtn").onclick=()=>{if(!current.length){toast("Generate a paper first.");return}current=shuffle(current);renderPaper($("difficulty").value);toast("Question order shuffled.")};
+$("printBtn").onclick=()=>{if(!current.length){toast("Generate a paper first.");return}window.print()};
+$("reset").onclick=()=>{$("course").value="Data Structures and Algorithms";$("code").value="1BCS305";$("count").value="10";$("marks").value="10";$("difficulty").value="Intermediate";$("format").value="descriptive";$("date").value="";toast("Settings reset.")};
+function buildQuiz(){
+ quizQuestions=shuffle(quizBank).slice(0,5);$("quizResult").style.display="none";
+ $("quizContent").innerHTML=`<div class="quiz-grid">${quizQuestions.map((q,i)=>`<div class="quiz-card"><h3>${i+1}. ${escapeHtml(q.q)}</h3><div>${q.o.map((o,j)=>`<label style="display:flex;gap:9px;align-items:center;padding:8px 2px;font-size:13px;color:#43516d"><input type="radio" name="quiz${i}" value="${j}"> ${escapeHtml(o)}</label>`).join("")}</div><p id="feedback${i}" style="display:none"></p></div>`).join("")}</div><div class="quiz-actions"><button class="btn primary" id="submitQuiz">Submit answers</button><button class="btn ghost" id="newQuiz">New quiz</button></div>`;
+ $("submitQuiz").onclick=()=>{let score=0;quizQuestions.forEach((q,i)=>{const chosen=document.querySelector(`input[name="quiz${i}"]:checked`);const f=$("feedback"+i);f.style.display="block";if(chosen&&+chosen.value===q.c){score++;f.style.color="#16865b";f.textContent="✓ Correct. "+q.e}else{f.style.color="#a24b36";f.textContent="✕ Correct answer: "+q.o[q.c]+". "+q.e}});$("quizResult").style.display="block";$("quizResult").textContent=`You scored ${score} out of ${quizQuestions.length} (${Math.round(score/quizQuestions.length*100)}%). ${score>=4?"Excellent work!":score>=3?"Good effort — keep practising.":"Review the explanations and try again."}`;$("submitQuiz").disabled=true};
+ $("newQuiz").onclick=buildQuiz;
+}
+$("quizMode").onclick=()=>{$("quizPanel").scrollIntoView({behavior:"smooth"});buildQuiz()};
+$("date").value="";
+</script>
+</body>
+</html>
